@@ -1,16 +1,17 @@
-/* Textnik — palette taken from the logo: #58595B (Text) and #B1B3B4 (nik) */
+/* Textnik — palette taken from the logo: #2F8562 (Text) and #8FAC96 (nik) */
 :root{
-  --ink:#58595B; --ink-2:#B1B3B4;
-  --fg:#2a2b2d; --muted:#6a6c6f; --bg:#ffffff; --surface:#f5f5f4; --rule:#e4e4e3;
-  --accent:#1f6f78; --accent-fg:#ffffff;
-  --logo-1:#58595B; --logo-2:#B1B3B4;
+  --ink:#2F8562; --ink-2:#8FAC96;
+  --fg:#1f2a25; --muted:#5b6a61; --bg:#ffffff; --surface:#f3f7f4; --rule:#e0e8e2;
+  --accent:#2A7A59; --accent-fg:#ffffff;
+  --logo-1:#2F8562; --logo-2:#8FAC96;
   --sans:"Helvetica Neue",Helvetica,Arial,"Segoe UI",system-ui,sans-serif;
   --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root{
-  --fg:#e7e7e6; --muted:#a2a4a7; --bg:#161718; --surface:#1f2022; --rule:#2d2e30;
-  --accent:#74c4cb; --accent-fg:#101112; --logo-1:#d6d7d8; --logo-2:#85878a;
+  --ink:#5CC596; --ink-2:#6f8f7a;
+  --fg:#e6ece8; --muted:#9db0a3; --bg:#121513; --surface:#1a1f1c; --rule:#29312c;
+  --accent:#5CC596; --accent-fg:#0d1a13; --logo-1:#5CC596; --logo-2:#8FAC96;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

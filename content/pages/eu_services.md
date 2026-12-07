@@ -15,5 +15,5 @@ LaTeXekin lotutako edozein ekintzatan eta arazoren konponketan laguntzen dugu:
 * **Erroreen konponketa** Zure LaTeX fitxategiak berrikusi eta konpontzen ditugu.
 * **Pakete-bilaketa** Behar bakoitzerako pakete egokia aurkitzen dugu.
 * **Taula konplexuak** Diseinua eta ezarpena.
-* **Irudiak eta grafikoak** Irudiak eta grafikoak TikZ-ekin.
+* **Irudiak eta grafikoak** TikZ-ekin sortuak.
 * **Irakaskuntza eta tutoretza** LaTeX menderatzeko.
