@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeXtnik · LaTeX</title>
+  <meta name="description" content="{{ SITE_DESCRIPTION['es'] }}">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css">
+  {% for l in LANGUAGES %}<link rel="alternate" hreflang="{{ l }}" href="{{ SITEURL }}/{{ l }}/">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ SITEURL }}/">
+  <script>
+    (function () {
+      var supported = ["es", "en", "eu"];
+      var langs = navigator.languages || [navigator.language || "es"];
+      var pick = "es";
+      for (var i = 0; i < langs.length; i++) {
+        var c = langs[i].slice(0, 2).toLowerCase();
+        if (supported.indexOf(c) !== -1) { pick = c; break; }
+      }
+      location.replace("{{ SITEURL }}/" + pick + "/");
+    })();
+  </script>
+</head>
+<body>
+<main class="choose">
+  <h1>Te<span>X</span>tnik</h1>
+  <ul>
+  {% for code, name in LANGUAGES.items() %}<li><a lang="{{ code }}" hreflang="{{ code }}" href="{{ SITEURL }}/{{ code }}/">{{ name }}</a></li>
+  {% endfor %}</ul>
+</main>
+</body>
+</html>

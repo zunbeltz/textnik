@@ -1,0 +1,54 @@
+{%- set obj = page or article -%}
+{%- set cur = (obj.lang if obj else (category.name if category else DEFAULT_LANG)) -%}
+{%- set alts = {} -%}
+{%- if obj -%}
+  {%- set _ = alts.update({obj.lang: obj.url}) -%}
+  {%- for t in obj.translations -%}{%- set _ = alts.update({t.lang: t.url}) -%}{%- endfor -%}
+{%- endif -%}
+{%- set ui = {
+  'es': {'services':'Servicios','portfolio':'Portafolio','blog':'Blog','contact':'Contacto','lang':'Idioma','skip':'Ir al contenido','footer':'Maquetación LaTeX profesional.','notrans':'Esta página no está disponible en este idioma.'},
+  'en': {'services':'Services','portfolio':'Portfolio','blog':'Blog','contact':'Contact','lang':'Language','skip':'Skip to content','footer':'Professional LaTeX typesetting.','notrans':'This page is not available in this language.'},
+  'eu': {'services':'Zerbitzuak','portfolio':'Portafolioa','blog':'Bloga','contact':'Kontaktua','lang':'Hizkuntza','skip':'Joan edukira','footer':'LaTeX maketazio profesionala.','notrans':'Orri hau ez dago hizkuntza honetan.'}
+}[cur] -%}
+<!doctype html>
+<html lang="{{ HTML_LANG[cur] }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ SITE_DESCRIPTION[cur] }}{% endblock %}">
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css">
+  {% for l in alts %}<link rel="alternate" hreflang="{{ l }}" href="{{ SITEURL }}/{{ alts[l] }}">
+  {% endfor %}
+  {%- if alts -%}<link rel="alternate" hreflang="x-default" href="{{ SITEURL }}/{{ alts.get(DEFAULT_LANG, alts.values()|first) }}">{%- endif %}
+  {% if obj %}<link rel="canonical" href="{{ SITEURL }}/{{ obj.url }}">{% endif %}
+  <meta property="og:site_name" content="{{ SITENAME }}">
+  <meta property="og:locale" content="{{ OG_LOCALE[cur] }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+</head>
+<body>
+<a class="skip" href="#main">{{ ui.skip }}</a>
+<header class="site-header">
+  <a class="brand" href="{{ SITEURL }}/{{ cur }}/">Te<span>X</span>tnik</a>
+  <nav aria-label="main">
+    <a href="{{ SITEURL }}/{{ cur }}/">{{ ui.services }}</a>
+    <a href="{{ SITEURL }}/{{ cur }}/portfolio/">{{ ui.portfolio }}</a>
+    {% if cur in BLOG_LANGS %}<a href="{{ SITEURL }}/{{ cur }}/blog/">{{ ui.blog }}</a>{% endif %}
+    <a href="mailto:{{ CONTACT_EMAIL }}">{{ ui.contact }}</a>
+  </nav>
+  <nav class="lang" aria-label="{{ ui.lang }}">
+    {% for code, name in LANGUAGES.items() %}
+      {% if code == cur %}<span aria-current="true" lang="{{ code }}">{{ name }}</span>
+      {% else %}<a lang="{{ code }}" hreflang="{{ code }}" href="{{ SITEURL }}/{{ alts.get(code, code ~ '/') }}">{{ name }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>© {{ CURRENT_YEAR }} TeXtnik · {{ ui.footer }} · <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+</footer>
+</body>
+</html>

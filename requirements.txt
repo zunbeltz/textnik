@@ -1,0 +1,2 @@
+pelican[markdown]>=4.11,<5
+pelican-sitemap>=1.2

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Blog · {{ SITENAME }}{% endblock %}
+{% block content %}
+<h1>Blog</h1>
+<ul class="posts">
+{% for a in articles %}
+  <li><a href="{{ SITEURL }}/{{ a.url }}">{{ a.title }}</a>
+    <time datetime="{{ a.date.isoformat() }}">{{ a.date.strftime('%Y-%m-%d') }}</time>
+    <p>{{ a.summary|striptags }}</p></li>
+{% endfor %}
+</ul>
+{% endblock %}
