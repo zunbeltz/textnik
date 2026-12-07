@@ -1,19 +1,19 @@
-Title: LaTeX maketazio zerbitzuak
+Title: LaTeX maketazioa zainketa tipografikoz
 Date: 2013-09-04
 Lang: eu
 Slug: services
+Template: home
 URL: eu/
 Save_as: eu/index.html
+Tagline: Liburuak, tesiak, aldizkariak eta artikuluak, matematika, taula eta irudiekin. Dokumentu garbiak, koherenteak eta inprimatzeko prest.
 Summary: LaTeX maketazioa eta bihurketa.
 
 LaTeXekin lotutako edozein ekintzatan eta arazoren konponketan laguntzen dugu:
 
-* liburu, aldizkari, artikulu eta doktore-tesien maketazioa, klaseak eta paketeak egokituz edo idatziz;
-* dokumentuak (Word, LibreOffice, …) LaTeXera bihurtu;
-* zure LaTeX fitxategietako erroreak konpondu;
-* lagundu diezazuketen paketeak bilatu;
-* taula konplexuak diseinatu eta ezarri;
-* TikZ-ekin irudiak eta grafikoak sortu;
-* LaTeX erabiltzen irakatsi eta tutoretza eman.
-
-Informazio gehiagorako idatzi helbide honetara: <textnik.typesetting@gmail.com>
+* **Maketazioa** Liburuak, aldizkariak, artikuluak eta doktore-tesiak, klaseak eta paketeak egokituz edo idatziz.
+* **Bihurketa** Word, LibreOffice eta beste formatuetatik LaTeXera.
+* **Erroreen konponketa** Zure LaTeX fitxategiak berrikusi eta konpontzen ditugu.
+* **Pakete-bilaketa** Behar bakoitzerako pakete egokia aurkitzen dugu.
+* **Taula konplexuak** Diseinua eta ezarpena.
+* **Irudiak eta grafikoak** Irudiak eta grafikoak TikZ-ekin.
+* **Irakaskuntza eta tutoretza** LaTeX menderatzeko.

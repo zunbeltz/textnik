@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">LaTeX · {{ ui.portfolio }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.tagline }}</p>
+  <p class="actions"><a class="btn" href="{{ SITEURL }}/data/portfolio.pdf" download>{{ ui.pdf }}</a></p>
+</section>
+<div class="works">{{ page.content }}</div>
+<p class="actions end"><a class="btn" href="mailto:{{ CONTACT_EMAIL }}">{{ ui.cta }}</a></p>
+{% endblock %}

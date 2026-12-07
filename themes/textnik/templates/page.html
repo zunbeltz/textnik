@@ -1,8 +1,21 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} · {{ SITENAME }}{% endblock %}
 {% block content %}
-<article>
+{% if page.template == 'home' %}
+<section class="hero">
+  <p class="eyebrow">LaTeX · {{ ui.intro }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.tagline }}</p>
+  <p class="actions">
+    <a class="btn" href="mailto:{{ CONTACT_EMAIL }}">{{ ui.cta }}</a>
+    <a class="btn ghost" href="{{ SITEURL }}/{{ cur }}/portfolio/">{{ ui.more }} →</a>
+  </p>
+</section>
+<section class="services">{{ page.content }}</section>
+{% else %}
+<article class="prose">
   <h1>{{ page.title }}</h1>
   {{ page.content }}
 </article>
+{% endif %}
 {% endblock %}

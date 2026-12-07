@@ -1,14 +1,14 @@
 from datetime import date
 
 AUTHOR = "TeXtnik"
-SITENAME = "TeXtnik"
+SITENAME = "Textnik"
 SITEURL = ""  # overridden in publishconf.py
 TIMEZONE = "Europe/Madrid"
 
 PATH = "content"
 PAGE_PATHS = ["pages"]
 ARTICLE_PATHS = ["blog"]
-STATIC_PATHS = ["data"]
+STATIC_PATHS = ["data", "images"]
 OUTPUT_SOURCES = False
 
 # --- Languages -------------------------------------------------------------
